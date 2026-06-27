@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jitau 日光埕 — v2 (Journey Scene)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'ChenYuLuoYan';
+    src: url('ChenYuluoyan-2.0-Thin.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'GenSenRounded2TW';
+    src: url('GenSenRounded2TW-R.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  :root, html, body {
+    --ink: #1B140F;        /* 暮焙黑 — orchard dusk */
+    --cargo: #707A4A;      /* 貨運綠 — unripe/commodity green */
+    --sun: #E3A13B;        /* 日光金 — ripened gold */
+    --blush: #C2473A;      /* 熟紅 — ripened red blush */
+    --pulp: #F3E8D6;       /* 果肉白 — warm off-white */
+    --muted: #9C8F7C;      /* 灰棕 — secondary text */
+    --t: 0;
+    --scroll-t: 0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--pulp);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  [data-lang="en"] .zh { display: none; }
+  [data-lang="zh"] .en { display: none; }
+
+  [data-lang="en"] .display { font-family: 'Fraunces', serif; }
+  [data-lang="zh"] .display { font-family: 'GenSenRounded2TW', 'LXGW WenKai TC', serif; font-weight: normal; }
+  [data-lang="zh"] .story p { font-family: 'GenSenRounded2TW', 'LXGW WenKai TC', serif; font-weight: normal; }
+  [data-lang="en"] .body-text { font-family: 'Inter', sans-serif; }
+  [data-lang="zh"] .body-text { font-family: 'Noto Sans TC', sans-serif; }
+
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8vh 6vw;
+    position: relative;
+  }
+
+  /* ---------- HEADER ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.2rem 6vw;
+    z-index: 50;
+    mix-blend-mode: difference;
+  }
+
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  [data-lang="zh"] .brand { font-family: 'LXGW WenKai TC', serif; }
+
+  .lang-toggle {
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    align-items: center;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--pulp);
+    opacity: 0.45;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    padding: 0.2rem 0;
+    transition: opacity 0.2s ease;
+  }
+  .lang-toggle button.active { opacity: 1; }
+  .lang-toggle button:focus-visible {
+    outline: 1px solid var(--sun);
+    outline-offset: 3px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    align-items: center;
+    justify-content: center;
+    background: #EDE6D8;
+    overflow: hidden;
+  }
+  .hero-illus-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .hero-illustration {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%);
+    mask-image: linear-gradient(to right, transparent 0%, black 25%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 48%;
+    padding-bottom: 8vh;
+    margin-top: 12vh;
+    text-align: center;
+  }
+  .p-layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+    transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .p-layer img {
+    position: absolute;
+    user-select: none;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .p-layer img.fill     { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 65%; }
+  .p-layer img.airplane { top: 2%; left: 5%; width: 50%; mix-blend-mode: multiply; }
+  .p-layer img.leaves   { top: 0%; right: 2%; width: 38%; mix-blend-mode: multiply; opacity: 0.7; }
+  .p-layer img.mango    { top: 65%; left: 50%; transform: translate(-50%, -50%); width: 46%; filter: drop-shadow(0 24px 48px rgba(0,0,0,0.28)); animation: mangoFloat 4s ease-in-out infinite; }
+  @keyframes mangoFloat {
+    0%, 100% { top: 65%; }
+    50%       { top: 63%; }
+  }
+  .p-layer img.mango.paused { animation-play-state: paused; }
+  .mango-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .p-layer img.stamp-circle { top: 80%; left: 22%; transform: translate(-50%, -50%); width: 22%; mix-blend-mode: multiply; }
+  .p-layer img.stamp-text   { bottom: 6%; right: 4%; width: 8%; mix-blend-mode: multiply; }
+  .illus-floor {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 52%;
+    height: 40%;
+    background: linear-gradient(to top, var(--ink) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1.6rem;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 7.5vw, 5.6rem);
+    line-height: 1.08;
+    font-weight: 700;
+    font-variation-settings: 'opsz' 9;
+    max-width: 16ch;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.35);
+  }
+  [data-lang="zh"] .hero h1 { line-height: 1.3; letter-spacing: 0.01em; }
+
+  .hero p.sub {
+    margin-top: 1.8rem;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 42ch;
+    line-height: 1.6;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .scroll-btn {
+    position: absolute;
+    bottom: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+    animation: bob 2.4s ease-in-out infinite;
+    z-index: 10;
+  }
+  .scroll-btn:hover {
+    background: rgba(255,255,255,0.22);
+    border-color: rgba(255,255,255,0.8);
+  }
+  .scroll-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: rgba(255,255,255,0.85);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(5px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-btn { animation: none; }
+  }
+
+  @media (max-width: 1024px) {
+    .p-layer img.mango        { width: 62%; }
+    .p-layer img.airplane     { width: 58%; }
+    .p-layer img.stamp-circle { width: 26%; }
+    .p-layer img.stamp-text   { width: 10%; }
+  }
+
+
+  @media (max-width: 600px) {
+    .compare-bg               { width: 30%; }
+    .p-layer img.mango        { width: 90%; animation-name: mangoFloatMobile; }
+    .p-layer img.airplane     { width: 85%; top: 1%; left: 2%; }
+    .p-layer img.leaves       { width: 80%; top: 14%; right: -36%; }
+    .p-layer img.stamp-circle { width: 38%; top: 75%; left: 5%; }
+    .p-layer img.stamp-text   { width: 16%; bottom: 4%; right: 2%; }
+    .hero-content             { max-width: 90%; margin-top: 6vh; }
+  }
+  @keyframes mangoFloatMobile {
+    0%, 100% { top: 50%; }
+    50%       { top: 52%; }
+  }
+
+  /* ---------- COMPARISON ---------- */
+  .compare-bg {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 30%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+  #bg-sea { left: -6%; }
+  #bg-air { right: -6%; transform: scaleX(-1); }
+  .compare-bg.visible { opacity: 0.3; }
+  @media (max-width: 1024px) { .compare-bg { width: 50%; } }
+  @media (max-width: 600px)  {
+    .compare-bg { width: 90%; }
+    .compare { padding: 14vh 6vw 0; }
+    #bg-sea { top: -5%; bottom: auto; height: 60%; }
+    #bg-air { top: -5%; bottom: auto; height: 60%; }
+    .compare-closer { margin-top: 8rem; }
+  }
+
+  .compare {
+    align-items: stretch;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--ink) 94%, var(--sun) calc(var(--scroll-t) * 6%)) 0%,
+        color-mix(in srgb, var(--ink) 88%, var(--cargo) calc(var(--t) * 12%)) 100%);
+    transition: background 0.4s ease;
+  }
+  .compare-inner { max-width: 640px; margin: 0 auto; width: 100%; }
+
+  .compare-prompt {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 400;
+    margin-bottom: 3rem;
+  }
+
+  .slider-wrap { margin-bottom: 0.8rem; }
+
+  .state-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.9rem;
+    color: var(--muted);
+  }
+  .state-labels span.active { color: var(--pulp); font-weight: 500; }
+
+  input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--cargo), var(--sun), var(--blush));
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--pulp);
+    border: 3px solid var(--ink);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
+    cursor: grab;
+    transition: transform 0.15s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.15); }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--pulp);
+    border: 3px solid var(--ink);
+    cursor: grab;
+  }
+  input[type="range"]:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--sun);
+    outline-offset: 2px;
+  }
+
+  .drag-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.9rem;
+    letter-spacing: 0.03em;
+    transition: opacity 0.5s ease;
+  }
+  .drag-hint.hidden { opacity: 0; visibility: hidden; }
+
+  .panels {
+    margin-top: 3.2rem;
+    position: relative;
+    min-height: 9.5rem;
+  }
+  .panel {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--pulp);
+  }
+  .panel.visible { opacity: 1; }
+  .panel .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+
+  .transit-stat {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .transit-stat strong {
+    color: var(--pulp);
+    font-weight: 600;
+  }
+
+  .compare-closer {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-top: 1px solid rgba(156,143,124,0.25);
+    padding-top: 1.4rem;
+  }
+  @media (max-width: 600px) { .compare-closer { margin-top: 8rem; } }
+
+  /* ---------- PINGTUNG STORY ---------- */
+  .story {
+    background: linear-gradient(160deg, var(--sun) 0%, color-mix(in srgb, var(--sun) 70%, var(--blush) 30%) 100%);
+    color: var(--ink);
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-bg {
+    position: absolute;
+    inset: 0;
+    background: url('harvest-sunset.png') center/cover no-repeat;
+    opacity: 0.15;
+    pointer-events: none;
+  }
+  .story > *:not(.story-bg) {
+    position: relative;
+    z-index: 1;
+  }
+  .story p {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+    font-weight: 400;
+    max-width: 22ch;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  [data-lang="zh"] .story p { font-family: 'GenSenRounded2TW', 'LXGW WenKai TC', serif; line-height: 1.7; }
+
+  .story .story-note {
+    margin-top: 1.6rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    letter-spacing: 0.02em;
+  }
+  .story-note em { font-style: italic; }
+
+  /* ---------- ORIGIN PROSE ---------- */
+  .origin {
+    background: var(--pulp);
+    color: var(--ink);
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .origin-illus {
+    position: absolute;
+    right: -4%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36%;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  @media (max-width: 600px) {
+    .origin-illus { width: 72%; right: -10%; top: 75%; }
+    .origin { justify-content: flex-start; padding-top: 12vh; align-items: flex-start; text-align: left; }
+    .origin .origin-prose { text-align: left; margin-left: 0; }
+  }
+  .origin-prose {
+    max-width: 34ch;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.3rem, 2.8vw, 2rem);
+    font-weight: 300;
+    line-height: 1.65;
+    font-style: italic;
+  }
+  .origin-prose p + p { margin-top: 1.4em; }
+
+  /* ---------- JOURNEY SCENE (harvest -> flight -> box) ---------- */
+  .journey {
+    position: relative;
+    background: var(--ink);
+    padding: 0;
+    min-height: 100vh;
+  }
+  .journey-sticky {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0;
+    padding: 0;
+    position: relative;
+  }
+  .journey-sticky img.full-bleed {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .stage-container {
+    display: grid;
+    width: min(62vw, 380px);
+    height: min(62vw, 380px);
+  }
+  .stage-art {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.1s ease-out;
+    pointer-events: none;
+  }
+  .stage-caption {
+    position: absolute;
+    bottom: 9vh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.1s ease-out;
+    font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+    color: var(--pulp);
+    padding: 0 8vw;
+    pointer-events: none;
+  }
+  .journey-progress {
+    position: absolute;
+    bottom: 4vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+  }
+  .journey-progress span {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--muted);
+    opacity: 0.35;
+    transition: opacity 0.2s ease;
+  }
+  .journey-progress span.active { opacity: 1; background: var(--sun); }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    align-items: flex-start;
+    background: var(--ink);
+    position: relative;
+  }
+  .cta > *:not(.cta-bg):not(.cta-fog) {
+    position: relative;
+    z-index: 2;
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 45%, transparent 70%),
+      url('mango-table.png') center/cover no-repeat;
+    pointer-events: none;
+  }
+  .cta-fog {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 25%, transparent 55%);
+    mask-image: linear-gradient(to right, black 0%, black 25%, transparent 55%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  @media (max-width: 600px) {
+    .cta-bg { opacity: 0.8; }
+    .cta-fog {
+      -webkit-mask-image: linear-gradient(to bottom, black 0%, black 25%, transparent 60%);
+      mask-image: linear-gradient(to bottom, black 0%, black 25%, transparent 60%);
+    }
+  }
+  .cta h2 {
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+    font-weight: 400;
+    max-width: 20ch;
+    line-height: 1.3;
+    margin-bottom: 2.4rem;
+  }
+  .buy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--pulp);
+    color: var(--ink);
+    border: none;
+    padding: 0.95rem 1.8rem;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  [data-lang="zh"] .buy-btn { font-family: 'Noto Sans TC', sans-serif; }
+  .buy-btn:hover { background: var(--sun); transform: translateY(-1px); }
+  .buy-btn:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+
+  .fine-print {
+    margin-top: 1.6rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ---- fade-up animation ---- */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; transform: none; transition: none; }
+  }
+
+  footer {
+    padding: 3rem 6vw 2.4rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(156,143,124,0.4);
+  }
+  footer a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="en">JITAU</span>
+    <span class="zh">日光埕</span>
+  </div>
+  <div class="lang-toggle">
+    <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+    <span>/</span>
+    <button id="btn-zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up">
+      <span class="en">Pingtung, Taiwan</span>
+      <span class="zh">台灣 · 屏東</span>
+    </div>
+    <h1 class="display fade-up">
+      <span class="en">You've had mango before. Not this one.</span>
+      <span class="zh">你吃過芒果，但這顆實在<br>不一樣。</span>
+    </h1>
+    <p class="sub body-text fade-up">
+      <span class="en">Tree-ripened Irwin mangoes from Pingtung, Taiwan. Flown direct to the UK — not shipped firm.</span>
+      <span class="zh">屏東愛文，樹上熟成才採收。空運直送英國。</span>
+    </p>
+  </div>
+  <button class="scroll-btn" aria-label="Scroll to next section">
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+
+  <div class="hero-illus-clip">
+    <div class="hero-illustration" id="hero-illustration">
+      <div class="p-layer" data-depth="0">
+        <img class="fill" src="illus-mango-bg.png" alt="">
+      </div>
+      <div class="p-layer" data-depth="1">
+        <img class="airplane" src="illus-airplane.png" alt="">
+      </div>
+      <div class="p-layer" data-depth="2">
+        <img class="leaves" src="illus-leaves.png" alt="">
+      </div>
+      <div class="p-layer" data-depth="2.5">
+        <img class="mango" src="illus-mango.png" alt="">
+      </div>
+      <div class="p-layer" data-depth="1.5">
+        <img class="stamp-circle" src="illus-stamp-t.png" alt="">
+      </div>
+      <div class="p-layer" data-depth="1.5">
+        <img class="stamp-text" src="illus-stamp-text.png" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section class="compare">
+  <div class="compare-bg" id="bg-sea" style="background-image: url('illus-green-mango.png')"></div>
+  <div class="compare-bg" id="bg-air" style="background-image: url('illus-red-mango.png')"></div>
+  <div class="compare-inner">
+    <p class="compare-prompt display fade-up">
+      <span class="en">The mango you usually buy&nbsp;—</span>
+      <span class="zh">你平常吃的芒果——</span>
+    </p>
+
+    <div class="slider-wrap fade-up">
+      <div class="state-labels">
+        <span id="label-left">
+          <span class="en">Sea freight</span><span class="zh">海運</span>
+        </span>
+        <span id="label-right">
+          <span class="en">Air freight</span><span class="zh">空運</span>
+        </span>
+      </div>
+      <input type="range" min="0" max="100" value="0" id="slider" aria-label="Compare imported mango to Jitau">
+      <div class="drag-hint body-text" id="drag-hint">
+        <span class="en">Drag to compare</span>
+        <span class="zh">拖曳比較</span>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel visible body-text" id="panel-left">
+        <span class="tag"><span class="en">What you know</span><span class="zh">英國人熟悉的</span></span>
+        <p class="en">Likely from Brazil or Peru. Kent or Keitt varieties — bred to survive long sea freight, picked while still firm, ripened slowly on the shelf.</p>
+        <p class="zh">多半來自巴西或秘魯。Kent 或 Keitt 品種——專為長途海運育成，摘採時還偏硬，到貨後在貨架上慢慢轉熟。</p>
+        <p class="transit-stat">
+          <span class="en"><strong>[X] weeks</strong> at sea, picked unripe.</span>
+          <span class="zh">海運約<strong>〔X〕週</strong>，摘採時未熟。</span>
+        </p>
+      </div>
+      <div class="panel body-text" id="panel-right">
+        <span class="tag"><span class="en">Jitau</span><span class="zh">日光埕</span></span>
+        <p class="en">Irwin mangoes from Pingtung — left on the tree until ripe, then flown in. One is built to survive the journey. The other is built to taste right when it arrives. Dense, not fibrous. Sweet at the skin, not just the centre.</p>
+        <p class="zh">屏東愛文，樹上熟成才採收，空運直送。一個為了「運得久」而生，一個為了「熟得對」而生。果肉細密不帶絲，連靠近皮的地方都是甜的。</p>
+        <p class="transit-stat">
+          <span class="en"><strong>[X] hours</strong> in the air, picked ripe.</span>
+          <span class="zh">空運約<strong>〔X〕小時</strong>，摘採時已熟。</span>
+        </p>
+      </div>
+    </div>
+
+    <p class="compare-closer body-text fade-up" id="closer-left">
+      <span class="en">Available year-round. Any supermarket, any month.</span>
+      <span class="zh">全年供應，不分產季。超市隨時都有。</span>
+    </p>
+    <p class="compare-closer body-text fade-up" id="closer-right" style="display:none;">
+      <span class="en">Season runs May to July. A few months, then it's gone.</span>
+      <span class="zh">季節限定，每年五月至七月。過了就沒了。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ PINGTUNG STORY ============ -->
+<section class="story">
+  <div class="story-bg"></div>
+  <p class="display fade-up">
+    <span class="en">Pingtung, southern Taiwan. Where the Irwin mango stays on the branch until it's ready — not until it's convenient.</span>
+    <span class="zh">屏東，台灣的日光之南。這裡的愛文芒果，堅持在枝頭上自然熟成，我們順應自然，而非貪圖方便。</span>
+  </p>
+  <p class="story-note body-text fade-up">
+    <span class="en">Jitau — from the Taiwanese <em>ji̍t-thâu</em>, "the sun."</span>
+  </p>
+</section>
+
+<!-- ============ ORIGIN PROSE ============ -->
+<section class="origin">
+  <img class="origin-illus" src="illus-green-to-red-mango.png" alt="">
+  <div class="origin-prose fade-up">
+    <p class="en">June in Pingtung smells like warm skin and overripe fruit. The Irwin mango blushes red when it's ready — a slow flush that starts at the shoulder and works its way down.</p>
+    <p class="en">You can't rush that. You can only wait, and watch.</p>
+    <p class="zh">六月的屏東，空氣裡是熟果的氣味。愛文芒果熟透時，從肩部開始泛紅，那抹紅色緩緩往下蔓延。</p>
+    <p class="zh">急不得。只能等，只能看。</p>
+  </div>
+</section>
+
+<!-- ============ JOURNEY SCENE ============ -->
+<section class="journey">
+  <div class="journey-sticky">
+    <img class="full-bleed" src="pingtung-box.png" alt="Jitau gift box">
+    <p class="body-text fade-up" style="position:relative;z-index:2;color:rgba(255,255,255,0.85);padding:3vh 6vw;margin:0;align-self:flex-start;">
+      <span class="en">This is what arrives.</span>
+      <span class="zh">這是抵達時的樣子。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-fog"></div>
+  <div class="cta-overlay"></div>
+  <h2 class="display fade-up">
+    <span class="en">The mango you've had may have been chosen for how well it travels. This one wasn't.</span>
+    <span class="zh">你吃過的芒果，可能是向時間妥協的選擇。但這一次，很不一樣。</span>
+  </h2>
+  <!--
+    PLACEHOLDER LINK — replace href with the real retailer product page.
+    UTM convention kept simple: utm_source=riguang&utm_medium=website&utm_campaign=launch
+    Append &utm_content=cta if you want to distinguish this button from
+    any other links to the retailer elsewhere on the page later.
+  -->
+  <a class="buy-btn fade-up" id="buy-btn" href="#">
+    <span class="en">Find Jitau at JitauMart →</span>
+    <span class="zh">在 JitauMart 選購 →</span>
+  </a>
+  <p class="fine-print body-text fade-up">
+    <span class="en">Limited season. While stocks last.</span>
+    <span class="zh">季節限定供應，售完為止。</span>
+  </p>
+</section>
+
+<footer class="body-text">
+  <div>
+    <span class="en">JITAU — Pingtung, Taiwan</span>
+    <span class="zh">日光埕 — 台灣屏東</span>
+  </div>
+  <div>Concept design by <a href="https://ux-circles.com" target="_blank" rel="noopener">UX CIRCLES</a></div>
+</footer>
+
+<script>
+  // ---- hero illustration parallax ----
+  // ---- hero layers parallax (mouse + scroll combined) ----
+  const mangoImg = document.querySelector('.p-layer img.mango');
+  const heroIllustration = document.getElementById('hero-illustration');
+  const heroScrollLayers = heroIllustration ? heroIllustration.querySelectorAll('.p-layer') : [];
+  const mouseOffsets = new Map();
+  let heroScrollY = 0;
+
+  function applyLayerTransform(layer) {
+    const isMobile = window.innerWidth <= 600;
+    let depth = parseFloat(layer.dataset.depth ?? 1);
+    if (isMobile && layer.querySelector('img.mango')) depth = 1.5;
+    const mouse = mouseOffsets.get(layer) || { x: 0, y: 0 };
+    const base = isMobile ? 0.06 : 0.12;
+    const scrollOffset = -(heroScrollY * base * depth);
+    layer.style.transform = `translate(${mouse.x.toFixed(1)}px, ${(mouse.y + scrollOffset).toFixed(1)}px)`;
+  }
+
+  if (heroIllustration) {
+    const heroSection = document.querySelector('.hero');
+    const heroContent = document.querySelector('.hero-content');
+
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroIllustration.getBoundingClientRect();
+      const cx = ((e.clientX - rect.left) / rect.width - 0.5);
+      const cy = ((e.clientY - rect.top) / rect.height - 0.5);
+      heroScrollLayers.forEach(layer => {
+        const depth = parseFloat(layer.dataset.depth);
+        mouseOffsets.set(layer, { x: cx * depth * 18, y: cy * depth * 18 });
+        applyLayerTransform(layer);
+      });
+      if (heroContent) {
+        heroContent.style.transform = `translate(${(cx*0.4*18).toFixed(1)}px, ${(cy*0.4*18).toFixed(1)}px)`;
+      }
+    });
+
+    heroSection.addEventListener('mouseenter', () => {
+      if (mangoImg) mangoImg.classList.add('paused');
+    });
+
+    heroSection.addEventListener('mouseleave', () => {
+      heroScrollLayers.forEach(layer => {
+        mouseOffsets.set(layer, { x: 0, y: 0 });
+        applyLayerTransform(layer);
+      });
+      if (heroContent) heroContent.style.transform = 'translate(0px, 0px)';
+      if (mangoImg) mangoImg.classList.remove('paused');
+    });
+  }
+
+  function updateMangoScroll() {
+    heroScrollY = window.scrollY || document.documentElement.scrollTop;
+    heroScrollLayers.forEach(layer => applyLayerTransform(layer));
+  }
+  window.addEventListener('scroll', updateMangoScroll, { passive: true });
+  updateMangoScroll();
+
+  // ---- scroll button ----
+  const scrollBtn = document.querySelector('.scroll-btn');
+  if (scrollBtn) {
+    scrollBtn.addEventListener('click', () => {
+      const nextSection = document.querySelector('.hero + *') || document.querySelector('section:nth-of-type(2)');
+      if (nextSection) nextSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  function setLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  }
+
+  // ---- comparison slider logic ----
+  const slider = document.getElementById('slider');
+  const panelLeft = document.getElementById('panel-left');
+  const panelRight = document.getElementById('panel-right');
+  const labelLeft = document.getElementById('label-left');
+  const labelRight = document.getElementById('label-right');
+  const dragHint = document.getElementById('drag-hint');
+  let hasInteracted = false;
+
+  const bgSea = document.getElementById('bg-sea');
+  const bgAir = document.getElementById('bg-air');
+  const closerLeft = document.getElementById('closer-left');
+  const closerRight = document.getElementById('closer-right');
+
+  function update(value) {
+    const t = value / 100;
+    document.documentElement.style.setProperty('--t', t);
+
+    const showRight = value >= 50;
+    panelLeft.classList.toggle('visible', !showRight);
+    panelRight.classList.toggle('visible', showRight);
+    labelLeft.classList.toggle('active', !showRight);
+    labelRight.classList.toggle('active', showRight);
+    bgSea.classList.toggle('visible', !showRight);
+    bgAir.classList.toggle('visible', showRight);
+    closerLeft.style.display = showRight ? 'none' : '';
+    closerRight.style.display = showRight ? '' : 'none';
+    bgSea.style.transform = `translateX(${-t * 8}%)`;
+    bgAir.style.transform = `scaleX(-1) translateX(${-(1 - t) * 8}%)`;
+  }
+
+  slider.addEventListener('input', (e) => {
+    update(Number(e.target.value));
+    if (!hasInteracted) {
+      hasInteracted = true;
+      dragHint.classList.add('hidden');
+    }
+  });
+
+  update(Number(slider.value));
+
+  // ---- journey section parallax ----
+  const journeySection = document.querySelector('.journey');
+  const journeyBg = journeySection ? journeySection.querySelector('img.full-bleed') : null;
+
+  function updateJourney() {
+    if (!journeySection || !journeyBg) return;
+    const rect = journeySection.getBoundingClientRect();
+    const progress = -rect.top / window.innerHeight;
+    journeyBg.style.transform = `translateY(${(progress * 12).toFixed(1)}%)`;
+  }
+
+  // ---- compare section parallax ----
+  const compareSection = document.querySelector('.compare');
+  const compareBgs = document.querySelectorAll('.compare-bg');
+
+  function updateParallax() {
+    if (!compareSection) return;
+    const rect = compareSection.getBoundingClientRect();
+    const offset = (window.innerHeight / 2 - rect.top - rect.height / 2) * 0.15;
+    compareBgs.forEach(bg => {
+      bg.style.backgroundPosition = `center calc(50% + ${offset.toFixed(1)}px)`;
+    });
+  }
+
+  // ---- whole-page scroll-driven color temperature ----
+  let ticking = false;
+  function updateScrollTint() {
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - doc.clientHeight;
+    const progress = maxScroll > 0 ? Math.min(Math.max(doc.scrollTop / maxScroll, 0), 1) : 0;
+    doc.style.setProperty('--scroll-t', progress.toFixed(3));
+    updateJourney();
+    updateParallax();
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateScrollTint);
+      ticking = true;
+    }
+  });
+  updateScrollTint();
+
+  // ---- fade-up on scroll ----
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  fadeEls.forEach(el => fadeObserver.observe(el));
+</script>
+
+</body>
+</html>

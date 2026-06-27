@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jitau 日光埕 — v2 (Journey Scene)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'ChenYuLuoYan';
+    src: url('ChenYuluoyan-2.0-Thin.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'GenSenRounded2TW';
+    src: url('GenSenRounded2TW-R.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  :root, html, body {
+    --ink: #1B140F;        /* 暮焙黑 — orchard dusk */
+    --cargo: #707A4A;      /* 貨運綠 — unripe/commodity green */
+    --sun: #E3A13B;        /* 日光金 — ripened gold */
+    --blush: #C2473A;      /* 熟紅 — ripened red blush */
+    --pulp: #F3E8D6;       /* 果肉白 — warm off-white */
+    --muted: #9C8F7C;      /* 灰棕 — secondary text */
+    --t: 0;
+    --scroll-t: 0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--pulp);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  [data-lang="en"] .zh { display: none; }
+  [data-lang="zh"] .en { display: none; }
+
+  [data-lang="en"] .display { font-family: 'Fraunces', serif; }
+  [data-lang="zh"] .display { font-family: 'GenSenRounded2TW', 'LXGW WenKai TC', serif; font-weight: normal; }
+  [data-lang="zh"] .story p { font-family: 'GenSenRounded2TW', 'LXGW WenKai TC', serif; font-weight: normal; }
+  [data-lang="en"] .body-text { font-family: 'Inter', sans-serif; }
+  [data-lang="zh"] .body-text { font-family: 'Noto Sans TC', sans-serif; }
+
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8vh 6vw;
+    position: relative;
+  }
+
+  /* ---------- HEADER ---------- */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.2rem 6vw;
+    z-index: 50;
+    mix-blend-mode: difference;
+  }
+
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  [data-lang="zh"] .brand { font-family: 'LXGW WenKai TC', serif; }
+
+  .lang-toggle {
+    display: flex;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    align-items: center;
+  }
+  .lang-toggle button {
+    background: none;
+    border: none;
+    color: var(--pulp);
+    opacity: 0.45;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    padding: 0.2rem 0;
+    transition: opacity 0.2s ease;
+  }
+  .lang-toggle button.active { opacity: 1; }
+  .lang-toggle button:focus-visible {
+    outline: 1px solid var(--sun);
+    outline-offset: 3px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4vw;
+    background:
+      radial-gradient(ellipse 60% 80% at 85% 50%, rgba(180,80,20,0.12), transparent 70%),
+      radial-gradient(ellipse 80% 50% at 70% 20%, rgba(227,161,59,0.16), transparent 60%),
+      var(--ink);
+    overflow: hidden;
+  }
+  .hero-content {
+    flex: 0 0 44%;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-mango-parallax {
+    position: absolute;
+    right: 18%;
+    bottom: 25%;
+    width: 24vw;
+    max-width: 360px;
+  }
+  .hero-mango-viewer {
+    position: relative;
+    width: 100%;
+    width: 24vw;
+    max-width: 360px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .hero-mango-viewer:active { cursor: grabbing; }
+  .hero-mango-viewer { animation: mangoFloat 4s ease-in-out infinite; }
+  .hero-mango-viewer.dragged { animation-play-state: paused; }
+  @keyframes mangoFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-12px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-mango-viewer { animation: none; }
+  }
+  .hero-mango-viewer img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    opacity: 0;
+    filter: brightness(0.8) drop-shadow(0 40px 80px rgba(0,0,0,0.5));
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .hero-mango-viewer img.active { opacity: 1; }
+  .hero-mango-viewer::before {
+    content: '';
+    display: block;
+    padding-top: 120%;
+  }
+  .mango-hint {
+    position: absolute;
+    bottom: -2rem;
+    left: 50%;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    opacity: 0.6;
+    white-space: nowrap;
+    transition: opacity 0.4s ease;
+    animation: mangoCounterFloat 4s ease-in-out infinite;
+  }
+  @keyframes mangoCounterFloat {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(12px); }
+  }
+  .hero-mango-viewer.dragged .mango-hint { opacity: 0; }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 44%;
+  }
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 1.6rem;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6.4vw, 4.6rem);
+    line-height: 1.08;
+    font-weight: 400;
+    max-width: 16ch;
+    letter-spacing: -0.01em;
+  }
+  [data-lang="zh"] .hero h1 { line-height: 1.3; letter-spacing: 0.01em; }
+
+  .hero p.sub {
+    margin-top: 1.8rem;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    color: var(--muted);
+    max-width: 38ch;
+    line-height: 1.6;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 6vh;
+    left: 6vw;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .scroll-cue::after {
+    content: "";
+    width: 1px;
+    height: 28px;
+    background: var(--muted);
+    animation: drop 2.2s ease-in-out infinite;
+  }
+  @keyframes drop {
+    0%, 100% { transform: scaleY(1); opacity: 0.3; }
+    50% { transform: scaleY(0.4); opacity: 0.9; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-cue::after { animation: none; }
+  }
+
+  /* ---------- COMPARISON ---------- */
+  .compare-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+  .compare-bg.visible { opacity: 0; }
+
+  .compare {
+    align-items: stretch;
+    justify-content: center;
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--ink) 94%, var(--sun) calc(var(--scroll-t) * 6%)) 0%,
+        color-mix(in srgb, var(--ink) 88%, var(--cargo) calc(var(--t) * 12%)) 100%);
+    transition: background 0.4s ease;
+  }
+  .compare-inner { max-width: 640px; margin: 0 auto; width: 100%; }
+  .compare-mango {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24vw;
+    max-width: 320px;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: opacity 0.6s ease;
+    filter: brightness(0.7) drop-shadow(0 30px 60px rgba(0,0,0,0.6));
+  }
+  .compare-mango-green { left: -6vw; opacity: 1; }
+  .compare-mango-red   { right: -6vw; opacity: 0; transform: translateY(-50%) rotate(-15deg); width: 24vw; max-width: 320px; }
+
+  .compare-prompt {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 400;
+    margin-bottom: 3rem;
+  }
+
+  .slider-wrap { margin-bottom: 0.8rem; }
+
+  .state-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.9rem;
+    color: var(--muted);
+  }
+  .state-labels span.active { color: var(--pulp); font-weight: 500; }
+
+  input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--cargo), var(--sun), var(--blush));
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--pulp);
+    border: 3px solid var(--ink);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
+    cursor: grab;
+    transition: transform 0.15s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.15); }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--pulp);
+    border: 3px solid var(--ink);
+    cursor: grab;
+  }
+  input[type="range"]:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--sun);
+    outline-offset: 2px;
+  }
+
+  .drag-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.9rem;
+    letter-spacing: 0.03em;
+    transition: opacity 0.5s ease;
+  }
+  .drag-hint.hidden { opacity: 0; visibility: hidden; }
+
+  .panels {
+    margin-top: 3.2rem;
+    position: relative;
+    min-height: 9.5rem;
+  }
+  .panel {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--pulp);
+  }
+  .panel.visible { opacity: 1; }
+  .panel .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+
+  .transit-stat {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .transit-stat strong {
+    color: var(--pulp);
+    font-weight: 600;
+  }
+
+  .compare-closer {
+    margin-top: 3rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-top: 1px solid rgba(156,143,124,0.25);
+    padding-top: 1.4rem;
+  }
+
+  /* ---------- PINGTUNG STORY ---------- */
+  .story {
+    background: linear-gradient(160deg, var(--sun) 0%, color-mix(in srgb, var(--sun) 70%, var(--blush) 30%) 100%);
+    color: var(--ink);
+    align-items: center;
+    text-align: center;
+  }
+  .story p {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+    font-weight: 400;
+    max-width: 22ch;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  [data-lang="zh"] .story p { font-family: 'GenSenRounded2TW', 'LXGW WenKai TC', serif; line-height: 1.7; }
+
+  .story .story-note {
+    margin-top: 1.6rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    letter-spacing: 0.02em;
+  }
+  .story-note em { font-style: italic; }
+
+  /* ---------- JOURNEY SCENE (harvest -> flight -> box) ---------- */
+  .journey {
+    height: 220vh;
+    position: relative;
+    background: var(--ink);
+  }
+  .journey-sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .journey-sticky.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .stage-container {
+    display: grid;
+    width: min(62vw, 380px);
+    height: min(62vw, 380px);
+  }
+  .stage-art {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.1s ease-out;
+    pointer-events: none;
+  }
+  .stage-caption {
+    position: absolute;
+    bottom: 9vh;
+    left: 0;
+    right: 0;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.1s ease-out;
+    font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+    color: var(--pulp);
+    padding: 0 8vw;
+    pointer-events: none;
+  }
+  .journey-progress {
+    position: absolute;
+    bottom: 4vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+  }
+  .journey-progress span {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--muted);
+    opacity: 0.35;
+    transition: opacity 0.2s ease;
+  }
+  .journey-progress span.active { opacity: 1; background: var(--sun); }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    align-items: flex-start;
+    position: relative;
+  }
+  .cta-wrapper {
+    position: relative;
+    background: var(--ink);
+  }
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: url('jitau-box-3.png') center/cover no-repeat fixed;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .cta-fog {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 30%, transparent 60%);
+    mask-image: linear-gradient(to right, black 0%, black 30%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .cta { position: relative; }
+  .cta > *:not(.cta-fog) { position: relative; z-index: 2; }
+  .cta {
+    background: transparent;
+  }
+  .cta h2 {
+    font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+    font-weight: 400;
+    max-width: 20ch;
+    line-height: 1.3;
+    margin-bottom: 2.4rem;
+  }
+  .buy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--pulp);
+    color: var(--ink);
+    border: none;
+    padding: 0.95rem 1.8rem;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  [data-lang="zh"] .buy-btn { font-family: 'Noto Sans TC', sans-serif; }
+  .buy-btn:hover { background: var(--sun); transform: translateY(-1px); }
+  .buy-btn:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+
+  .fine-print {
+    margin-top: 1.6rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ---- fade-up animation ---- */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; transform: none; transition: none; }
+  }
+
+  footer {
+    padding: 0 6vw 2.4rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    position: relative;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 30%, transparent 60%);
+    mask-image: linear-gradient(to right, black 0%, black 30%, transparent 60%);
+  }
+  footer .footer-inner {
+    border-top: 1px solid rgba(156, 143, 124, 0.2);
+    padding-top: 3rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="en">JITAU</span>
+    <span class="zh">日光埕</span>
+  </div>
+  <div class="lang-toggle">
+    <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+    <span>/</span>
+    <button id="btn-zh" onclick="setLang('zh')">中文</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up">
+      <span class="en">Pingtung, Taiwan</span>
+      <span class="zh">台灣 · 屏東</span>
+    </div>
+    <h1 class="display fade-up">
+      <span class="en">You've had mango before. Not this one.</span>
+      <span class="zh">你吃過芒果，但這顆不一樣。</span>
+    </h1>
+    <p class="sub body-text fade-up">
+      <span class="en">Tree-ripened Irwin mangoes from Pingtung, Taiwan. Flown direct to the UK — not shipped firm.</span>
+      <span class="zh">屏東愛文，樹上熟成才採收。空運直送英國。</span>
+    </p>
+  </div>
+  <div class="hero-mango-parallax" id="mango-parallax">
+  <div class="hero-mango-viewer" id="mango-viewer">
+    <img src="front.png"      alt="" class="active" data-angle="0">
+    <img src="right-30.png"   alt="" data-angle="1">
+    <img src="right-60.png"   alt="" data-angle="2">
+    <img src="right-90.png"   alt="" data-angle="3">
+    <img src="right-120.png"  alt="" data-angle="4">
+    <img src="right-150.png"  alt="" data-angle="5">
+    <img src="back.png"       alt="" data-angle="6">
+    <img src="left-150.png"   alt="" data-angle="7">
+    <img src="left-120.png"   alt="" data-angle="8">
+    <img src="left-90.png"    alt="" data-angle="9">
+    <img src="left-60.png"    alt="" data-angle="10">
+    <img src="left-30.png"    alt="" data-angle="11">
+    <span class="mango-hint en">drag to rotate</span>
+    <span class="mango-hint zh">拖曳旋轉</span>
+  </div>
+  </div>
+  <div class="scroll-cue">
+    <span class="en">Scroll</span>
+    <span class="zh">向下捲動</span>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section class="compare">
+  <div class="compare-bg" id="bg-sea" style="background-image: url('warehouse-green-mango.png')"></div>
+  <div class="compare-bg" id="bg-air" style="background-image: url('harvest-sunset.png')"></div>
+  <img class="compare-mango compare-mango-green" id="mango-green" src="green-mango.png" alt="">
+  <img class="compare-mango compare-mango-red"   id="mango-red"   src="illus-mango.png" alt="">
+  <div class="compare-inner">
+    <p class="compare-prompt display fade-up">
+      <span class="en">The mango you usually buy&nbsp;—</span>
+      <span class="zh">你平常吃的芒果——</span>
+    </p>
+
+    <div class="slider-wrap fade-up">
+      <div class="state-labels">
+        <span id="label-left">
+          <span class="en">Sea freight</span><span class="zh">海運</span>
+        </span>
+        <span id="label-right">
+          <span class="en">Air freight</span><span class="zh">空運</span>
+        </span>
+      </div>
+      <input type="range" min="0" max="100" value="0" id="slider" aria-label="Compare imported mango to Jitau">
+      <div class="drag-hint body-text" id="drag-hint">
+        <span class="en">Drag to compare</span>
+        <span class="zh">拖曳比較</span>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel visible body-text" id="panel-left">
+        <span class="tag"><span class="en">What you know</span><span class="zh">英國人熟悉的</span></span>
+        <p class="en">Likely from Brazil or Peru. Kent or Keitt varieties — bred to survive long sea freight, picked while still firm, ripened slowly on the shelf.</p>
+        <p class="zh">多半來自巴西或秘魯。Kent 或 Keitt 品種——專為長途海運育成，摘採時還偏硬，到貨後在貨架上慢慢轉熟。</p>
+        <p class="transit-stat">
+          <span class="en"><strong>[X] weeks</strong> at sea, picked unripe.</span>
+          <span class="zh">海運約<strong>〔X〕週</strong>，摘採時未熟。</span>
+        </p>
+      </div>
+      <div class="panel body-text" id="panel-right">
+        <span class="tag"><span class="en">Jitau</span><span class="zh">日光埕</span></span>
+        <p class="en">Irwin mangoes from Pingtung — left on the tree until ripe, then flown in. One is built to survive the journey. The other is built to taste right when it arrives. Dense, not fibrous. Sweet at the skin, not just the centre.</p>
+        <p class="zh">屏東愛文，樹上熟成才採收，空運直送。一個為了「運得久」而生，一個為了「熟得對」而生。果肉細密不帶絲，連靠近皮的地方都是甜的。</p>
+        <p class="transit-stat">
+          <span class="en"><strong>[X] hours</strong> in the air, picked ripe.</span>
+          <span class="zh">空運約<strong>〔X〕小時</strong>，摘採時已熟。</span>
+        </p>
+      </div>
+    </div>
+
+    <p class="compare-closer body-text fade-up">
+      <span class="en">A short season. Not a year-round crop.</span>
+      <span class="zh">季節限定，不是全年供應。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ PINGTUNG STORY ============ -->
+<section class="story">
+  <p class="display fade-up">
+    <span class="en">Pingtung, southern Taiwan. Where the Irwin mango stays on the branch until it's ready — not until it's convenient.</span>
+    <span class="zh">屏東，台灣的日光之南。這裡的愛文芒果，堅持在枝頭上自然熟成，我們順應自然，而非貪圖方便。</span>
+  </p>
+  <p class="story-note body-text fade-up">
+    <span class="en">Jitau — from the Taiwanese <em>ji̍t-thâu</em>, "the sun."</span>
+  </p>
+</section>
+
+<!-- ============ JOURNEY SCENE ============ -->
+<section class="journey">
+  <div class="journey-sticky">
+
+    <div class="stage-container">
+    <svg class="stage-art" id="stage-1" viewBox="0 50 400 400" aria-hidden="true">
+      <defs>
+        <linearGradient id="mangoGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--cargo)"/>
+          <stop offset="55%" stop-color="var(--sun)"/>
+          <stop offset="100%" stop-color="var(--blush)"/>
+        </linearGradient>
+      </defs>
+      <path d="M30,90 Q150,55 270,130" stroke="var(--muted)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M85,80 Q62,42 108,52 Q98,80 85,80 Z" fill="var(--cargo)" opacity="0.55"/>
+      <path d="M195,98 Q218,58 248,80 Q224,106 195,98 Z" fill="var(--cargo)" opacity="0.45"/>
+      <path d="M226,138 Q221,165 218,132" stroke="var(--muted)" stroke-width="3" fill="none"/>
+      <ellipse cx="222" cy="240" rx="82" ry="108" fill="url(#mangoGrad)" transform="rotate(8 222 240)"/>
+    </svg>
+
+    <svg class="stage-art" id="stage-2" viewBox="0 0 400 400" aria-hidden="true">
+      <path d="M20,310 Q200,230 380,130" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 11" fill="none" opacity="0.6"/>
+      <g transform="translate(210,210) rotate(-24)">
+        <path d="M-46,0 L46,0 L24,-11 L-24,-11 Z" fill="var(--pulp)"/>
+        <path d="M-12,-2 L0,-34 L9,-31 L5,-2 Z" fill="var(--pulp)"/>
+        <path d="M-10,9 L2,30 L9,28 L6,9 Z" fill="var(--pulp)" opacity="0.85"/>
+      </g>
+    </svg>
+
+    <svg class="stage-art" id="stage-3" viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="var(--cargo)"/>
+          <stop offset="50%" stop-color="var(--sun)"/>
+          <stop offset="100%" stop-color="var(--blush)"/>
+        </linearGradient>
+        <linearGradient id="mangoGrad3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--cargo)"/>
+          <stop offset="55%" stop-color="var(--sun)"/>
+          <stop offset="100%" stop-color="var(--blush)"/>
+        </linearGradient>
+      </defs>
+      <!-- Lid interior with gradient -->
+      <rect x="58" y="28" width="284" height="148" rx="3" fill="url(#lidGrad)"/>
+      <rect x="58" y="28" width="284" height="148" rx="3" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+      <!-- Hinge -->
+      <line x1="58" y1="176" x2="58" y2="196" stroke="var(--muted)" stroke-width="1.5"/>
+      <line x1="342" y1="176" x2="342" y2="196" stroke="var(--muted)" stroke-width="1.5"/>
+      <!-- Box body -->
+      <rect x="58" y="196" width="284" height="164" rx="3" fill="var(--ink)" stroke="var(--muted)" stroke-width="1.5"/>
+      <!-- Box interior -->
+      <rect x="70" y="208" width="260" height="140" rx="2" fill="rgba(112,122,74,0.1)"/>
+      <!-- 3 mangoes -->
+      <ellipse cx="118" cy="278" rx="36" ry="48" fill="url(#mangoGrad3)" transform="rotate(6 118 278)"/>
+      <ellipse cx="200" cy="282" rx="36" ry="48" fill="url(#mangoGrad3)"/>
+      <ellipse cx="282" cy="278" rx="36" ry="48" fill="url(#mangoGrad3)" transform="rotate(-6 282 278)"/>
+    </svg>
+    </div>
+
+    <p class="stage-caption body-text fade-up" id="caption-1">
+      <span class="en">Picked at the right moment.</span>
+      <span class="zh">在對的時刻摘下。</span>
+    </p>
+    <p class="stage-caption body-text fade-up" id="caption-2">
+      <span class="en">A short flight, not a long voyage.</span>
+      <span class="zh">空運直送，不是海上漂流數週。</span>
+    </p>
+    <p class="stage-caption body-text fade-up" id="caption-3">
+      <span class="en">This is what arrives.</span>
+      <span class="zh">這是抵達時的樣子。</span>
+    </p>
+
+    <div class="journey-progress" aria-hidden="true">
+      <span id="dot-1"></span><span id="dot-2"></span><span id="dot-3"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<div class="cta-wrapper">
+<div class="cta-bg"></div>
+<section class="cta">
+<div class="cta-fog"></div>
+  <h2 class="display fade-up">
+    <span class="en">The mango you've had may have been chosen for how well it travels. This one wasn't.</span>
+    <span class="zh">你吃過的芒果，可能是向時間妥協的選擇。但這一次，很不一樣。</span>
+  </h2>
+  <!--
+    PLACEHOLDER LINK — replace href with the real retailer product page.
+    UTM convention kept simple: utm_source=riguang&utm_medium=website&utm_campaign=launch
+    Append &utm_content=cta if you want to distinguish this button from
+    any other links to the retailer elsewhere on the page later.
+  -->
+  <a class="buy-btn fade-up" id="buy-btn" href="#">
+    <span class="en">Find Jitau at JitauMart →</span>
+    <span class="zh">在 JitauMart 選購 →</span>
+  </a>
+  <p class="fine-print body-text fade-up">
+    <span class="en">Limited season. While stocks last.</span>
+    <span class="zh">季節限定供應，售完為止。</span>
+  </p>
+</section>
+
+<footer class="body-text">
+  <div class="footer-inner">
+    <span class="en">JITAU — Pingtung, Taiwan</span>
+    <span class="zh">日光埕 — 台灣屏東</span>
+  </div>
+</footer>
+</div>
+
+<script>
+
+  function setLang(lang) {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  }
+
+  // ---- comparison slider logic ----
+  const slider = document.getElementById('slider');
+  const panelLeft = document.getElementById('panel-left');
+  const panelRight = document.getElementById('panel-right');
+  const labelLeft = document.getElementById('label-left');
+  const labelRight = document.getElementById('label-right');
+  const dragHint = document.getElementById('drag-hint');
+  let hasInteracted = false;
+
+  const bgSea = document.getElementById('bg-sea');
+  const bgAir = document.getElementById('bg-air');
+
+  const mangoGreen = document.getElementById('mango-green');
+  const mangoRed   = document.getElementById('mango-red');
+
+  function update(value) {
+    const t = value / 100;
+    document.documentElement.style.setProperty('--t', t);
+
+    const showRight = value >= 50;
+    panelLeft.classList.toggle('visible', !showRight);
+    panelRight.classList.toggle('visible', showRight);
+    labelLeft.classList.toggle('active', !showRight);
+    labelRight.classList.toggle('active', showRight);
+    bgSea.classList.toggle('visible', !showRight);
+    bgAir.classList.toggle('visible', showRight);
+
+    if (mangoGreen) {
+      mangoGreen.style.opacity = (1 - t).toFixed(3);
+      mangoGreen.style.transform = `translateY(-50%) translateX(${(t * -180).toFixed(1)}px) rotate(${(t * -8).toFixed(1)}deg)`;
+    }
+    if (mangoRed) {
+      mangoRed.style.opacity = t.toFixed(3);
+      mangoRed.style.transform = `translateY(-50%) translateX(${((1 - t) * 180).toFixed(1)}px) rotate(${(-20 + t * 10).toFixed(1)}deg)`;
+    }
+  }
+
+  slider.addEventListener('input', (e) => {
+    update(Number(e.target.value));
+    if (!hasInteracted) {
+      hasInteracted = true;
+      dragHint.classList.add('hidden');
+    }
+  });
+
+  update(Number(slider.value));
+
+  // ---- journey scene: harvest -> flight -> box ----
+  const journeySection = document.querySelector('.journey');
+  const journeySticky = document.querySelector('.journey-sticky');
+  const stages = [
+    { art: document.getElementById('stage-1'), caption: document.getElementById('caption-1'), dot: document.getElementById('dot-1'), center: 0.0 },
+    { art: document.getElementById('stage-2'), caption: document.getElementById('caption-2'), dot: document.getElementById('dot-2'), center: 0.5 },
+    { art: document.getElementById('stage-3'), caption: document.getElementById('caption-3'), dot: document.getElementById('dot-3'), center: 1.0 },
+  ];
+  const FALLOFF = 0.34;
+
+  function updateJourney() {
+    if (!journeySection) return;
+    const rect = journeySection.getBoundingClientRect();
+    const isActive = rect.top <= 0 && rect.bottom > 0;
+    journeySticky.classList.toggle('active', isActive);
+    if (!isActive) return;
+    const total = rect.height - window.innerHeight;
+    const scrolled = -rect.top;
+    const t = total > 0 ? Math.min(Math.max(scrolled / total, 0), 1) : 0;
+
+    let leadingIndex = 0;
+    let leadingWeight = -1;
+
+    stages.forEach((s, i) => {
+      const w = Math.max(0, 1 - Math.abs(t - s.center) / FALLOFF);
+      s.art.style.opacity = w.toFixed(3);
+      s.caption.style.opacity = w.toFixed(3);
+      if (w > leadingWeight) { leadingWeight = w; leadingIndex = i; }
+    });
+    stages.forEach((s, i) => s.dot.classList.toggle('active', i === leadingIndex));
+  }
+
+  // ---- compare section parallax ----
+  const compareSection = document.querySelector('.compare');
+  const compareBgs = document.querySelectorAll('.compare-bg');
+
+  // ---- hero mango scroll parallax ----
+  const heroMango = document.getElementById('mango-parallax');
+  function updateMangoParallax() {
+    if (!heroMango) return;
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    heroMango.style.transform = `translateY(${-(scrollY * 0.2).toFixed(1)}px)`;
+  }
+
+  // ---- mango drag-to-rotate ----
+  const mangoViewer = document.getElementById('mango-viewer');
+  if (mangoViewer) {
+    const frames = mangoViewer.querySelectorAll('img');
+    const total = frames.length;
+    let framePos = 0;      // continuous float position
+    let isDragging = false;
+    let lastX = 0;
+    let velocity = 0;
+    let lastDx = 0;
+    let rafId = null;
+    const pxPerFrame = 36;
+
+    function showFrame(pos) {
+      const i = (((Math.round(pos) % total) + total) % total);
+      frames.forEach((f, fi) => f.classList.toggle('active', fi === i));
+    }
+
+    function onStart(x) {
+      isDragging = true;
+      lastX = x;
+      velocity = 0;
+      cancelAnimationFrame(rafId);
+      mangoViewer.classList.add('dragged');
+    }
+
+    function onMove(x) {
+      if (!isDragging) return;
+      const dx = x - lastX;
+      lastX = x;
+      lastDx = dx;
+      framePos += dx / pxPerFrame;
+      showFrame(framePos);
+    }
+
+    function onEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      velocity = lastDx / pxPerFrame;
+      inertia();
+    }
+
+    function inertia() {
+      if (Math.abs(velocity) < 0.01) {
+        mangoViewer.classList.remove('dragged');
+        return;
+      }
+      framePos += velocity;
+      velocity *= 0.92;
+      showFrame(framePos);
+      rafId = requestAnimationFrame(inertia);
+    }
+
+    mangoViewer.addEventListener('mousedown', e => { e.preventDefault(); onStart(e.clientX); });
+    window.addEventListener('mousemove',      e => onMove(e.clientX));
+    window.addEventListener('mouseup',        onEnd);
+
+    mangoViewer.addEventListener('touchstart', e => { onStart(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchmove',       e => { if (isDragging) { e.preventDefault(); onMove(e.touches[0].clientX); } }, { passive: false });
+    window.addEventListener('touchend',        onEnd);
+  }
+
+  function updateParallax() {
+    if (!compareSection) return;
+    const rect = compareSection.getBoundingClientRect();
+    const offset = (window.innerHeight / 2 - rect.top - rect.height / 2) * 0.15;
+    compareBgs.forEach(bg => {
+      bg.style.backgroundPosition = `center calc(50% + ${offset.toFixed(1)}px)`;
+    });
+  }
+
+  // ---- whole-page scroll-driven color temperature ----
+  let ticking = false;
+  function updateScrollTint() {
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - doc.clientHeight;
+    const progress = maxScroll > 0 ? Math.min(Math.max(doc.scrollTop / maxScroll, 0), 1) : 0;
+    doc.style.setProperty('--scroll-t', progress.toFixed(3));
+    updateJourney();
+    updateParallax();
+    updateMangoParallax();
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateScrollTint);
+      ticking = true;
+    }
+  });
+  updateScrollTint();
+
+  // ---- fade-up on scroll ----
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  fadeEls.forEach(el => fadeObserver.observe(el));
+
+</script>
+
+</body>
+</html>
